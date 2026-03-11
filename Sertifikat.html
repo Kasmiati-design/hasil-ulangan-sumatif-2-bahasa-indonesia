@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Sumatif 2 Bahasa Indonesia</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f3; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); width: 100%; max-width: 550px; text-align: center; }
+        
+        h1 { color: #2c3e50; font-size: 22px; margin-bottom: 5px; }
+        h3 { color: #7f8c8d; font-weight: normal; margin-top: 0; margin-bottom: 20px; }
+        
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 16px; outline: none; transition: 0.3s; }
+        input:focus { border-color: #3498db; }
+        
+        button { background-color: #3498db; color: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #2980b9; }
+
+        /* Desain Sertifikat Tuntas */
+        #boxTuntas { 
+            display: none; margin-top: 25px; padding: 30px; 
+            border: 8px double #d4af37; background: #fffcf0; 
+            border-radius: 10px; position: relative;
+        }
+        .ucapan-selamat { color: #27ae60; font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+        .nama-siswa { font-size: 24px; font-weight: bold; color: #333; text-decoration: underline; margin: 15px 0; text-transform: uppercase; }
+        .keterangan { font-size: 16px; color: #555; line-height: 1.6; }
+        .badge { font-size: 40px; margin-bottom: 10px; }
+
+        /* Desain Box Remedial */
+        #boxRemedial { 
+            display: none; margin-top: 25px; padding: 30px; 
+            border: 2px dashed #e74c3c; background: #fff5f5; border-radius: 10px; 
+        }
+        .ucapan-remedial { color: #c0392b; font-size: 18px; font-weight: bold; }
+        .skor-remedial { font-size: 22px; font-weight: bold; color: #e74c3c; margin: 10px 0; }
+
+        .error { color: #e67e22; font-weight: bold; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HASIL EVALUASI SISWA</h1>
+    <h3>Sumatif 2 Bahasa Indonesia</h3>
+    
+    <input type="text" id="inputNama" placeholder="Ketik Nama Lengkap Anda...">
+    <button onclick="cekHasil()">LIHAT HASIL</button>
+
+    <div id="boxTuntas">
+        <div class="badge">🏆</div>
+        <div class="ucapan-selamat">Selamat! Anda Lulus</div>
+        <div class="keterangan">Telah menyelesaikan soal <strong>Sumatif 2 Bahasa Indonesia</strong> dengan hasil:</div>
+        <div id="namaTuntas" class="nama-siswa"></div>
+        <div style="font-size: 24px; color: #27ae60; font-weight: bold;">TUNTAS</div>
+        <p id="skorTuntas" style="font-weight: bold; font-size: 18px;"></p>
+        <p style="font-style: italic; font-size: 12px; color: #999;">"Pertahankan prestasimu dan teruslah membaca!"</p>
+    </div>
+
+    <div id="boxRemedial">
+        <div class="ucapan-remedial">Tetap Semangat, Jangan Menyerah!</div>
+        <div id="namaRemedial" class="nama-siswa"></div>
+        <p>Anda telah mengerjakan Sumatif 2 Bahasa Indonesia, namun status Anda saat ini:</p>
+        <div style="font-size: 24px; color: #c0392b; font-weight: bold;">REMEDIAL</div>
+        <p id="skorRemedial" class="skor-remedial"></p>
+        <p>Silakan hubungi Guru untuk mengikuti sesi perbaikan.</p>
+    </div>
+
+    <p id="errorMsg" class="error">⚠️ Nama tidak terdaftar dalam database.</p>
+</div>
+
+<script>
+    const dataSiswa = [
+        { nama: "ABDULLAH ABID ARYAPUTRA", skor: 88 },
+        { nama: "ABIYYU DWI PRATAMA", skor: 54 },
+        { nama: "ACHMAD FADLI", skor: 56 },
+        { nama: "ADZKIA SAMHA SAUFA", skor: 72 },
+        { nama: "AFIQAH SHAKILA AZZAHRA", skor: 78 },
+        { nama: "AHMAD RIZKY", skor: 72 },
+        { nama: "AHSYAN IRFKA RAJENDRA", skor: 72 },
+        { nama: "CHAIRUNNISA' SALSABILA RAMADANIYA", skor: 82 },
+        { nama: "CHELSEY QUEENESA ONIYUKI", skor: 82 },
+        { nama: "FARAH RAHMADANIA SAFITRI", skor: 66 },
+        { nama: "FATHIYA QIANNA SYABIL", skor: 60 },
+        { nama: "M. RAIHAN DWI PUTRA", skor: 84 },
+        { nama: "M.AZZAM SAIFAN", skor: 78 },
+        { nama: "MEYSHARAH SALSABILA", skor: 88 },
+        { nama: "MOHAMMAD FATHURRAHMAN HADI", skor: 80 },
+        { nama: "MUGHRIFA MAHARANI ZAM ZAM", skor: 82 },
+        { nama: "MUHAMMAD HAZIM ZHAFRAN", skor: 78 },
+        { nama: "NAOMI SASHIKIRANA", skor: 90 },
+        { nama: "NOVARIANI NUR SAPUTRI", skor: 72 },
+        { nama: "RAFFI JUNA ALVARO", skor: 84 },
+        { nama: "RIZKY AMIER AKBARI", skor: 58 },
+        { nama: "RYAN GIGGS SAPUTRA", skor: 80 },
+        { nama: "SAFARAZ ARSYAD ALFAYYADH", skor: 78 },
+        { nama: "SITI SALSABILA", skor: 64 },
+        { nama: "TANIA NUR HASANAH", skor: 84 }
+    ];
+
+    function cekHasil() {
+        const input = document.getElementById('inputNama').value.toUpperCase().trim();
+        const boxTuntas = document.getElementById('boxTuntas');
+        const boxRemedial = document.getElementById('boxRemedial');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // Reset
+        boxTuntas.style.display = 'none';
+        boxRemedial.style.display = 'none';
+        errorMsg.style.display = 'none';
+
+        const siswa = dataSiswa.find(s => s.nama === input);
+
+        if (siswa) {
+            if (siswa.skor >= 65) {
+                document.getElementById('namaTuntas').innerText = siswa.nama;
+                document.getElementById('skorTuntas').innerText = "Nilai: " + siswa.skor;
+                boxTuntas.style.display = 'block';
+            } else {
+                document.getElementById('namaRemedial').innerText = siswa.nama;
+                document.getElementById('skorRemedial').innerText = "Nilai: " + siswa.skor;
+                boxRemedial.style.display = 'block';
+            }
+        } else {
+            errorMsg.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
